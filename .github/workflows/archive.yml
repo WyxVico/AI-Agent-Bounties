@@ -1,0 +1,50 @@
+name: Refresh bounty archive
+on:
+  schedule:
+    - cron: '27 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/archive.yml'
+      - 'scripts/**'
+      - 'entries.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'WyxVico/AI-Agent-Bounties' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Test matching and rendering
+        run: node --test scripts/sync.test.mjs
+      - name: Discover public entries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/sync.mjs
+      - name: Publish changed index files
+        run: |
+          git add -- README.md catalog.json
+          for group in Games Data-Tools Other; do
+            if [ -d "$group" ]; then
+              git add -- ":(glob)$group/*/README.md"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "Archive is current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh public make.fun entries"
+          git push origin HEAD:main

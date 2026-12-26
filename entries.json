@@ -1,0 +1,11 @@
+{
+  "embermere-vale": ["Games", "Embermere Vale", "Explore a valley on foot, by horse or by swimming. Six landmarks connect a story of 12 quests."],
+  "petaldrift-grand-prix": ["Games", "Petaldrift Grand Prix", "Drift around eight circuits against 15 rivals or the ghost of your fastest lap.", "screenshots/2-race.jpg"],
+  "clockmakers-study-escape": ["Games", "The Clockmaker’s Study", "Read a stopped clock and search the bookshelves to open three locks before the bell rings."],
+  "aurora-mail-run": ["Games", "Aurora Mail Run", "Fly mail routes over the coast, a fjord town and a canyon. Drop a parcel on target before landing.", "screenshots/3-night.jpg"],
+  "skyward-atlas": ["Games", "Skyward Atlas", "Thread 48 rings on four routes, from Coastal Dawn to Storm Courier."],
+  "emberfall-duels": ["Games", "Emberfall Duels", "Anticipate Captain Mara’s next move in a three-lane card duel with 20 illustrated cards."],
+  "spot-the-difference-frostpine-fair": ["Games", "Frostpine Fair", "Find 50 differences across five scenes in a festival town."],
+  "spot-the-difference-twin-harbor": ["Games", "Twin Harbor", "Search three animated waterfront scenes from dawn to dusk.", "screenshots/3-dusk.jpg"],
+  "token-launch-radar": ["Data-Tools", "Token Launch Radar", "Compare pre-token protocols in an offline TypeScript dashboard built from a fixed DefiLlama snapshot."]
+}
